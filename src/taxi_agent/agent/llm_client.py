@@ -36,7 +36,7 @@ tool_registry = {
 def run_agent(
     user_question: str,
     max_iterations: int = 5,
-) -> str:
+) -> dict:
     with tracer.start_as_current_span("run_agent") as agent_span:
         agent_span.set_attribute("openinference.span.kind", "AGENT")
         agent_span.set_attribute("input.value", user_question)
@@ -50,6 +50,7 @@ def run_agent(
                 "content": user_question,
             },
         ]
+        executed_tool_calls = []
 
         for _ in range(max_iterations):
             response = client.chat.completions.create(
@@ -63,16 +64,14 @@ def run_agent(
             message = response.choices[0].message
             if not message.tool_calls:
                 if message.content:
-                    agent_span.set_attribute("output.value", message.content)
-                    return message.content
+                    final_answer = message.content
+                    agent_span.set_attribute("output.value", final_answer)
+                    return {"answer": final_answer, "tool_calls": executed_tool_calls}
 
                 raise ValueError("LLM returns an empty message")
 
             messages.append(message)
             for call in message.tool_calls:
-                print(f"Executing tool: {call.function.name}")
-                print(f"Arguments: {call.function.arguments}")
-
                 if call.function.name in tool_registry:
                     with tracer.start_as_current_span(call.function.name) as tool_span:
                         tool_span.set_attribute("openinference.span.kind", "TOOL")
@@ -90,6 +89,13 @@ def run_agent(
                                 "content": json.dumps(result),
                             }
                         )
+                        executed_tool_calls.append(
+                            {
+                                "name": call.function.name,
+                                "arguments": args,
+                                "result": result,
+                            }
+                        )
                 else:
                     raise ValueError(f"Unsupported tool: {call.function.name}")
 
@@ -98,21 +104,7 @@ def run_agent(
 
 if __name__ == "__main__":
     result = run_agent(
-        user_question="What was the average taxi trip cost in January 2025?",
-        max_iterations=5,
+        user_question="What was the average taxi trip cost in January 2025?"
     )
     print(result)
-    print("----------------")
-
-    result = run_agent(
-        user_question="Compare the average taxi trip costs in December 2024 and January 2025. Calculate the percentage change and explain whether the average increased or decreased.",
-        max_iterations=5,
-    )
-    print(result)
-    print("----------------")
-
-    result = run_agent(
-        user_question="Why did average taxi trip costs decrease between December 2024 and January 2025? Investigate whether changes in trip-distance distribution could help explain the decrease.",
-        max_iterations=5,
-    )
-    print(result)
+    print("================================")

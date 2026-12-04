@@ -16,7 +16,7 @@
       "criteria": [
         {
           "type": "numeric",
-          "metric": "jan_2025_avg_cost",
+          "metric": "average_trip_cost",
           "value": 26.57
         }
       ]
@@ -45,12 +45,12 @@
       "criteria": [
         {
           "type": "numeric",
-          "metric": "dec_2024_avg_cost",
+          "metric": "average_trip_cost",
           "value": 29.43
         },
         {
           "type": "numeric",
-          "metric": "jan_2025_avg_cost",
+          "metric": "average_trip_cost",
           "value": 26.57
         },
         {
@@ -98,12 +98,12 @@
         "criteria": [
           {
             "type": "numeric",
-            "metric": "dec_2024_avg_cost",
+            "metric": "average_trip_cost",
             "value": 29.43
           },
           {
             "type": "numeric",
-            "metric": "jan_2025_avg_cost",
+            "metric": "average_trip_cost",
             "value": 26.57
           },
           {

@@ -37,3 +37,4 @@ def _get_taxi_source_url(year: int, month: int, file_list: list[str]) -> str | N
 if __name__ == "__main__":
     result = get_monthly_statistics(2025, 1)
     print(result["average_trip_cost"])
+    print(get_trip_breakdown(2025, 11))
