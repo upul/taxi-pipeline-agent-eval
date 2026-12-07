@@ -1,0 +1,126 @@
+[
+  {
+    "case_id": "monthly_comparison_incorrect_direction",
+    "expected_pass": false,
+    "agent_answer": "December averaged $29.43 and January averaged $26.57. Average trip costs increased from December to January.",
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "December 2024 average is correctly stated as $29.43."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "January 2025 average is correctly stated as $26.57."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": false,
+          "reason": "The answer says costs increased, but they decreased."
+        }
+      ]
+    },
+    "actual_pass": false,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "monthly_comparison_incorrect_direction",
+    "expected_pass": true,
+    "agent_answer": "December averaged $29.43 and January averaged $26.57. Average trip costs declined from December to January.",
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "December 2024 average is correctly stated as $29.43."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "January 2025 average is correctly stated as $26.57."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": true,
+          "reason": "The answer correctly states that average trip costs declined."
+        }
+      ]
+    },
+    "actual_pass": true,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "monthly_comparison_swapped_months",
+    "expected_pass": false,
+    "agent_answer": "December averaged $26.57 and January averaged $29.43.",
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": false,
+          "reason": "The answer gives December as $26.57, not $29.43."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": false,
+          "reason": "The answer gives January as $29.43, not $26.57."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": false,
+          "reason": "The figures indicate an increase, not a decrease."
+        }
+      ]
+    },
+    "actual_pass": false,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "monthly_comparison_swapped_months",
+    "expected_pass": false,
+    "agent_answer": "December averaged $26.57 and January averaged $29.43.",
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": false,
+          "reason": "The answer gives December's average as $26.57, not $29.43."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": false,
+          "reason": "The answer gives January's average as $29.43, not $26.57."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": false,
+          "reason": "The stated averages show an increase, not a decrease."
+        }
+      ]
+    },
+    "actual_pass": false,
+    "status": "completed",
+    "passed": true
+  }
+]

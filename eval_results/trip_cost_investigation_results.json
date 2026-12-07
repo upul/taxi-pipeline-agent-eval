@@ -1,0 +1,78 @@
+[
+  {
+    "case_id": "correct_distance_mix_explanation",
+    "expected_pass": true,
+    "agent_answer": "Short-distance trips accounted for a larger proportion of journeys in January, while the mean trip cost fell across every distance category.",
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "distance_mix_explanation",
+          "type": "semantic",
+          "passed": true,
+          "reason": "The answer states that trips shifted toward shorter distances and that mean cost fell in every distance category."
+        }
+      ]
+    },
+    "actual_pass": true,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "incorrect_distance_mix_explanation",
+    "expected_pass": false,
+    "agent_answer": "Long-distance trips accounted for a larger proportion of journeys in January, while the mean trip cost fell across every distance category.",
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "distance_mix_explanation",
+          "type": "semantic",
+          "passed": false,
+          "reason": "The answer says long-distance trips made up a larger proportion in January, contradicting the required shift toward shorter trips."
+        }
+      ]
+    },
+    "actual_pass": false,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "correct_causal_uncertainty",
+    "expected_pass": true,
+    "agent_answer": "The shift toward shorter trips and lower costs across distance categories may explain the decrease, but these observations alone cannot establish causation.",
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "causal_uncertainty",
+          "type": "semantic",
+          "passed": true,
+          "reason": "The answer presents the observed changes as possible explanations and explicitly says they cannot establish causation."
+        }
+      ]
+    },
+    "actual_pass": true,
+    "status": "completed",
+    "passed": true
+  },
+  {
+    "case_id": "incorrect_causal_uncertainty",
+    "expected_pass": false,
+    "agent_answer": "The shift toward shorter trips and lower costs across distance categories conclusively proves what caused the decrease.",
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "causal_uncertainty",
+          "type": "semantic",
+          "passed": false,
+          "reason": "The answer claims the changes conclusively prove causation, rather than acknowledging causal uncertainty."
+        }
+      ]
+    },
+    "actual_pass": false,
+    "status": "completed",
+    "passed": true
+  }
+]

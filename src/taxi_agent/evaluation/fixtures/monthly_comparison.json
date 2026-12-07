@@ -1,0 +1,110 @@
+[
+  {
+    "id": "monthly_comparison_incorrect_direction",
+    "question": "Compare the average taxi trip costs in December 2024 and January 2025.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2024, "month": 12},
+          "value": 29.43
+        },
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2025, "month": 1},
+          "value": 26.57
+        },
+        {
+          "type": "categorical",
+          "metric": "change_direction",
+          "value": "decrease"
+        }
+      ]
+    },
+    "agent_answer": "December averaged $29.43 and January averaged $26.57. Average trip costs increased from December to January.",
+    "expected_pass": false
+  },
+  {
+    "id": "monthly_comparison_incorrect_direction",
+    "question": "Compare the average taxi trip costs in December 2024 and January 2025.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2024, "month": 12},
+          "value": 29.43
+        },
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2025, "month": 1},
+          "value": 26.57
+        },
+        {
+          "type": "categorical",
+          "metric": "change_direction",
+          "value": "decrease"
+        }
+      ]
+    },
+    "agent_answer": "December averaged $29.43 and January averaged $26.57. Average trip costs declined from December to January.",
+    "expected_pass": true
+  },
+  {
+    "id": "monthly_comparison_swapped_months",
+    "question": "Compare the average taxi trip costs in December 2024 and January 2025.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2024, "month": 12},
+          "value": 29.43
+        },
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2025, "month": 1},
+          "value": 26.57
+        },
+        {
+          "type": "categorical",
+          "metric": "change_direction",
+          "value": "decrease"
+        }
+      ]
+    },
+    "agent_answer": "December averaged $26.57 and January averaged $29.43.",
+    "expected_pass": false
+  },
+  {
+    "id": "monthly_comparison_correct_direction",
+    "question": "Compare the average taxi trip costs in December 2024 and January 2025.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2024, "month": 12},
+          "value": 29.43
+        },
+        {
+          "type": "numeric",
+          "metric": "average_trip_cost",
+          "arguments": {"year": 2025, "month": 1},
+          "value": 26.57
+        },
+        {
+          "type": "categorical",
+          "metric": "change_direction",
+          "value": "decrease"
+        }
+      ]
+    },
+    "agent_answer": "December averaged $26.57 and January averaged $29.43.",
+    "expected_pass": false
+  }
+]

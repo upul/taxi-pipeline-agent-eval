@@ -1,0 +1,62 @@
+[
+  {
+    "id": "correct_distance_mix_explanation",
+    "question": "Why did average taxi trip costs decrease between December 2024 and January 2025? Investigate whether trip-distance distribution contributed.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "semantic",
+          "metric": "distance_mix_explanation",
+          "value": "The distribution shifted toward shorter trips, and average costs decreased within all four distance buckets."
+        }
+      ]
+    },
+    "agent_answer": "Short-distance trips accounted for a larger proportion of journeys in January, while the mean trip cost fell across every distance category.",
+    "expected_pass": true
+  },
+  {
+    "id": "incorrect_distance_mix_explanation",
+    "question": "Why did average taxi trip costs decrease between December 2024 and January 2025? Investigate whether trip-distance distribution contributed.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "semantic",
+          "metric": "distance_mix_explanation",
+          "value": "The distribution shifted toward shorter trips, and average costs decreased within all four distance buckets."
+        }
+      ]
+    },
+    "agent_answer": "Long-distance trips accounted for a larger proportion of journeys in January, while the mean trip cost fell across every distance category.",
+    "expected_pass": false
+  },
+  {
+    "id": "correct_causal_uncertainty",
+    "question": "Why did average taxi trip costs decrease between December 2024 and January 2025? Investigate whether trip-distance distribution contributed.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "semantic",
+          "metric": "causal_uncertainty",
+          "value": "The observed changes provide possible explanations but do not establish the underlying causes."
+        }
+      ]
+    },
+    "agent_answer": "The shift toward shorter trips and lower costs across distance categories may explain the decrease, but these observations alone cannot establish causation.",
+    "expected_pass": true
+  },
+  {
+    "id": "incorrect_causal_uncertainty",
+    "question": "Why did average taxi trip costs decrease between December 2024 and January 2025? Investigate whether trip-distance distribution contributed.",
+    "expected_answer": {
+      "criteria": [
+        {
+          "type": "semantic",
+          "metric": "causal_uncertainty",
+          "value": "The observed changes provide possible explanations but do not establish the underlying causes."
+        }
+      ]
+    },
+    "agent_answer": "The shift toward shorter trips and lower costs across distance categories conclusively proves what caused the decrease.",
+    "expected_pass": false
+  }
+]

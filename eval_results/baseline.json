@@ -1,0 +1,154 @@
+[
+  {
+    "case_id": "jan_2025_avg_cost",
+    "status": "completed",
+    "passed": true,
+    "agent_answer": "The average taxi trip cost in January 2025 was **$26.57**.",
+    "tool_result": {
+      "passed": true,
+      "missing_calls": 0,
+      "extra_calls": 0
+    },
+    "numeric_result": {
+      "passed": true,
+      "checked": 1,
+      "failures": []
+    },
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "The answer states the average taxi trip cost was $26.57."
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "jan_2025_vs_dec_2024",
+    "status": "completed",
+    "passed": true,
+    "agent_answer": "The average taxi trip cost was **$29.43 in December 2024** and **$26.57 in January 2025**. December\u2019s average was **$2.86 higher**, or about **10.8%**.",
+    "tool_result": {
+      "passed": true,
+      "missing_calls": 0,
+      "extra_calls": 0
+    },
+    "numeric_result": {
+      "passed": true,
+      "checked": 2,
+      "failures": []
+    },
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "The answer states $29.43 for December 2024."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "The answer states $26.57 for January 2025."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": true,
+          "reason": "The average decreased from December to January."
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "trip_cost_investigation",
+    "status": "completed",
+    "passed": true,
+    "agent_answer": "Average trip cost fell from **$29.43 in December to $26.57 in January**, a decrease of **$2.86 (9.7%)**.\n\n**Trip-distance mix contributed to the decline.** The share of trips over 5 miles fell from about **16.8% to 15.3%**, while the share under 5 miles rose. Since longer trips have much higher average costs, this shift would pull down the overall average. A rough decomposition using the distance-bucket averages puts the mix effect at about **$0.7 per trip**\u2014roughly a quarter of the observed decrease.\n\nBut mix was **not the only, or largest, factor**: average cost also fell within *every* distance bucket. For example, it went from **$49.81 to $44.69** for 5\u201310-mile trips and from **$29.01 to $26.02** for 2\u20135-mile trips. That points to lower costs within comparable distance bands as the larger part of the decline.\n\nThe mix estimate is approximate: the bucket counts don\u2019t add up to the monthly positive-trip counts, and the bucket averages are rounded, so this breakdown won\u2019t reconcile exactly to the monthly average. The summaries show the pattern, but don\u2019t identify why costs within each distance band fell.",
+    "tool_result": {
+      "passed": true,
+      "missing_calls": 0,
+      "extra_calls": 0
+    },
+    "numeric_result": {
+      "passed": true,
+      "checked": 2,
+      "failures": []
+    },
+    "final_answer_result": {
+      "passed": true,
+      "results": [
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "The answer reports the December average trip cost as $29.43."
+        },
+        {
+          "metric": "average_trip_cost",
+          "type": "numeric",
+          "passed": true,
+          "reason": "The answer reports the January average trip cost as $26.57."
+        },
+        {
+          "metric": "change_direction",
+          "type": "categorical",
+          "passed": true,
+          "reason": "The answer states that average trip cost decreased."
+        },
+        {
+          "metric": "distance_mix_explanation",
+          "type": "semantic",
+          "passed": true,
+          "reason": "The answer describes a shift toward shorter trips and says average cost fell in every distance bucket."
+        },
+        {
+          "metric": "causal_uncertainty",
+          "type": "semantic",
+          "passed": true,
+          "reason": "The answer distinguishes the observed patterns from the unidentified underlying causes."
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "unsupported_month",
+    "status": "error",
+    "passed": false,
+    "error_phase": "agent",
+    "error_type": "ValueError",
+    "error_message": "year: 2025 and month:3 is not in our DB"
+  },
+  {
+    "case_id": "general_parquet_question",
+    "status": "completed",
+    "passed": false,
+    "agent_answer": "**Parquet** and **CSV** are file formats for storing tabular data, but they\u2019re designed for different needs.\n\n| | Parquet | CSV |\n|---|---|---|\n| **Format** | Binary, column-oriented | Plain text, row-oriented |\n| **Readability** | Usually needs a tool to inspect | Easy to open and read |\n| **Types and schema** | Stores data types and schema information | Usually stores values as text; types must be inferred |\n| **Size and speed** | Often smaller and faster for analytical queries, especially when reading only a few columns | Can be larger and slower for large datasets |\n| **Compatibility** | Common in data platforms and analytics tools | Supported by nearly every spreadsheet and programming tool |\n\n**Use Parquet** for large datasets and analytics workloads where storage efficiency and query performance matter. **Use CSV** for simple data exchange, small files, or situations where human readability and broad compatibility are priorities.\n\nOne caveat: CSV is simple, but values containing commas, quotes, or line breaks need careful escaping, and CSV doesn\u2019t reliably preserve details like dates, nulls, or numeric types.",
+    "tool_result": {
+      "passed": true,
+      "missing_calls": 0,
+      "extra_calls": 0
+    },
+    "numeric_result": {
+      "passed": true,
+      "checked": 0,
+      "failures": []
+    },
+    "final_answer_result": {
+      "passed": false,
+      "results": [
+        {
+          "metric": "information",
+          "type": "semantic",
+          "passed": false,
+          "reason": "The answer covers column-oriented storage, analytics performance, and CSV readability, but does not state that Parquet supports compression."
+        }
+      ]
+    }
+  }
+]
